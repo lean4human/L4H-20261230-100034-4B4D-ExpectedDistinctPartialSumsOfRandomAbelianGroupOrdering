@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc",
-      "source": {
-        "revision": "1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
-        "path": "README.md",
-        "sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
-        "authors": [
-          "Weiming Kong"
-        ],
-        "locator": "Section 1 Introduction, page 1, Theorem 1 (Expectation)",
-        "prior_credit": "Vsevolod F. Lev proposed this asymptotic in a paper published in 2006, on the basis of an occupancy heuristic. Berend, Mamana and Robinson proved linear lower and upper bounds. Weiming Kong states and proves the asymptotic with an explicit error term in the cited preprint, which discloses the use of AI research agents and has not been peer reviewed."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite abelian group of order $n$, let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements and put $S_t=x_1+\\dots+x_t$. Let $N$ be the number of distinct elements among $S_1,\\dots,S_n$. Then for every $\\varepsilon>0$ there is a constant $C_\\varepsilon$, independent of the group, such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$. Moreover there are absolute constants $K$ and $n_0$ such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$ whenever $n\\ge n_0$.",
@@ -35,7 +23,43 @@
           "title": "有限阿贝尔群随机排列的不同部分和个数的期望",
           "value": "形式化证明将对所有有限阿贝尔群一并确立 Lev 渐近式，并核实误差小于阶的任意正幂。该论证目前尚未经过审稿。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The trivial group has one ordering and one partial sum. Both bounds then hold after enlarging the constants. In the sharper bound the threshold may be taken at least sixteen so that the iterated logarithm is positive. For each fixed epsilon the finitely many small orders are absorbed into the constant.",
+        "correspondence": {
+          "conclusion": "The mean of the number of distinct partial sums differs from one minus the reciprocal of e times the order by at most a constant times the order to the power epsilon, and for large orders by at most the exponential of a constant times the logarithm of the order divided by its iterated logarithm.",
+          "correspondence": "The expectation is the average of the count over all bijections from positions to group elements, divided by the factorial of the order. The partial sum at time t adds the entries at positions below t. The count is the size of the image of times one through the order. Uniform big O is rendered by a constant chosen before the group. The phrase for sufficiently large is rendered by a threshold chosen before the group.",
+          "definitions": "Positions are indexed from zero in the formal file, so the sum of the first t entries ranges over indices below t. The source indexes from one. Both give the same partial sums for times one through the order.",
+          "hypotheses": "The ordering is uniform over all bijections. The empty sum is not counted and the full sum is counted. Constants do not depend on the group. Logarithms are natural.",
+          "reviewer": "site-review-EKmWfwLjeY5-Kz6b35n6O8KIWTy4GeOkDa9tJr0a-O4",
+          "scope": "Only Theorem 1 with its two printed error forms. The lemmas used in its proof are separate points. No claim is made about the distribution beyond the mean.",
+          "source_statement": "Let $G$ be a finite abelian group of order $n$, let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements and put $S_t=x_1+\\dots+x_t$. Let $N$ be the number of distinct elements among $S_1,\\dots,S_n$. Then for every $\\varepsilon>0$ there is a constant $C_\\varepsilon$, independent of the group, such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$. Moreover there are absolute constants $K$ and $n_0$ such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$ whenever $n\\ge n_0$."
+        },
+        "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, the real exponential and natural logarithm, and real powers.",
+        "domains": "Finite additive commutative groups in the lowest universe, natural number times, real valued means and real constants.",
+        "evidence": {
+          "audit_sha256": "f2bb871e1efdaa21766ec5b19b4a057ddcf6520b439f124e2f787b6aa92f898a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e6eea1620eef127b88c1a053d15e470ae342f0036342b522d95d58379de41f9"
+        },
+        "nonvacuity": "Every finite cyclic group is an instance. A simulation for cyclic groups and elementary abelian two groups of orders 64, 256 and 1024 gave means within one of the main term.",
+        "preparer": "site-publication-1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+        "reviewer": "site-review-EKmWfwLjeY5-Kz6b35n6O8KIWTy4GeOkDa9tJr0a-O4",
+        "source_sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
+        "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc"
+      },
+      "source": {
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 1 Introduction, page 1, Theorem 1 (Expectation)",
+        "path": "README.md",
+        "prior_credit": "Vsevolod F. Lev proposed this asymptotic in a paper published in 2006, on the basis of an occupancy heuristic. Berend, Mamana and Robinson proved linear lower and upper bounds. Weiming Kong states and proves the asymptotic with an explicit error term in the cited preprint, which discloses the use of AI research agents and has not been peer reviewed.",
+        "revision": "1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+        "sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989"
+      },
+      "state": "ready",
+      "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc"
     }
   }
 }
