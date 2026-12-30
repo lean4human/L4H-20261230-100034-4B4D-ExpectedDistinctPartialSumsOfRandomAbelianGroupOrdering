@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "ordering",
+      "conclusion": "Every ordering is present exactly once and no sequence with a repeat can enter.",
+      "definitions": "Each term has weight the reciprocal of the factorial of the order, which gives the uniform law without replacement.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "For each group, the mean ranges over every equivalence from its finite index set to the entire group.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "partial",
+      "conclusion": "The sum at the final time includes every group element, and earlier times omit precisely the later positions.",
+      "definitions": "A zero-based index contributes when it is strictly below the time. This admits exactly the prescribed number of initial terms.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "The partial-sum function is evaluated at all positive times up to and including the cardinality of the group.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "count",
+      "conclusion": "The initial identity at time zero is absent even when some later included sum also equals the identity.",
+      "definitions": "The finite image of the positive inclusive time interval identifies equal partial sums before cardinality is taken.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "For every ordering the count is taken once before the outer mean; there is no independent resampling at different times.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "power",
+      "conclusion": "The eventual source estimate implies the global displayed inequality by raising the constant on the finitely many small orders, using the count bounded by the order.",
+      "definitions": "The first conjunct uses the standard real power of the positive cardinality to measure growth of the absolute error.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "The tolerance exponent is an arbitrary positive real. The constant is selected after it and before any group.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "main",
+      "conclusion": "Subtracting that coefficient times the group order and taking an absolute value expresses the two error directions.",
+      "definitions": "The expectation is the average of each ordering's cardinality. Its leading coefficient is one minus the real exponential of negative one.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "The error bound is quantified over all finite additive commutative groups after the tolerance and constant have been selected.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "uniform",
+      "conclusion": "The same bound applies to different isomorphism types at the same order and to arbitrary growing sequences of orders.",
+      "definitions": "The order is obtained from the finite group rather than supplied as a parameter independent of the group.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "Each universal group quantifier follows the selection of the relevant constants, including the sufficiently-large threshold.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the one ordering gives count one even though its only partial sum equals the identity. The first conjunct covers this size by a suitable constant. The sharper bound uses an eventual threshold.",
+      "clause": "sharp",
+      "conclusion": "For all orders above the cutoff the absolute error is bounded by that exponential. A fixed outer factor is absorbable by increasing the coefficient.",
+      "definitions": "The ratio of the logarithm of the order to its iterated logarithm occurs inside the real exponential.",
+      "dependencies": "Summing singleton avoidance probabilities gives the truncated mean and adding the terminal sum costs at most one. The explicit finite average uses the factorial number of bijections.",
+      "hypotheses": "A finite additive commutative group has positive cardinality, and the finite set of bijections is nonempty. The threshold in the second conjunct can be chosen above the range with a small logarithmic denominator.",
+      "nonvacuity": "For every positive order a cyclic group exists. This makes the uniformity and the asymptotic domain substantive. For example the two orderings at size two give counts one and two.",
+      "quantifiers": "Two parameters, the real exponent coefficient and natural cutoff, are chosen before the group in the second conjunct.",
+      "scope_and_credit": "Lev posed the leading expectation asymptotic. Kong's Theorem 1 adds the uniform quantitative estimate and provides its proof, with earlier linear bounds attributed to Berend, Mamana and Robinson.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e6eea1620eef127b88c1a053d15e470ae342f0036342b522d95d58379de41f9",
+  "repository": "lean4human/L4H-20261230-100034-4B4D-ExpectedDistinctPartialSumsOfRandomAbelianGroupOrdering",
+  "reviewer_operation": "site-review-EKmWfwLjeY5-Kz6b35n6O8KIWTy4GeOkDa9tJr0a-O4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction defines uniform orderings, positive partial sums and the count through the last position. The theorem gives both the power error and the more precise exponential error. The exact Lean proposition contains the same statistic, universal parameters and both uniform bounds.",
+  "source_digest": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
+  "target_id": "proposition"
+}

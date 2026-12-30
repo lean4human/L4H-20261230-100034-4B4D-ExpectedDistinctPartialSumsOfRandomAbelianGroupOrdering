@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "uniformly random ordering of the elements of a finite abelian group $G$ of order $n$",
+      "id": "ordering",
+      "lean_fragment": "(∑ σ : Fin (Fintype.card G) ≃ G, (levCount (fun i => σ i) : ℝ)) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S_t = \\sum_{i=1}^{t} x_i$",
+      "id": "partial",
+      "lean_fragment": "∑ i : Fin n, if i.val < t then x i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$N = |\\{S_1, \\dots, S_n\\}|$",
+      "id": "count",
+      "lean_fragment": "((Finset.Icc 1 n).image (levPartial x)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $\\varepsilon > 0$",
+      "id": "power",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε → ∃ C : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathbb{E}N = (1 - e^{-1})n + O_\\varepsilon(n^\\varepsilon),$$",
+      "id": "main",
+      "lean_fragment": "|levMean G - (1 - Real.exp (-1)) * (Fintype.card G : ℝ)| ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uniformly over finite abelian groups of order $n$",
+      "id": "uniform",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for sufficiently large $n$ the error is bounded by $\\exp(O(\\log n/\\log\\log n))$",
+      "id": "sharp",
+      "lean_fragment": "Real.exp (K * Real.log (Fintype.card G : ℝ) /",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+  "reading": {
+    "en": {
+      "contribution": "A formal proof would settle Lev's asymptotic for every finite abelian group at once and certify an error term smaller than any power of the order, for an argument that has not yet been refereed.",
+      "credit": "Vsevolod F. Lev proposed this asymptotic in a paper published in 2006, on the basis of an occupancy heuristic. Berend, Mamana and Robinson proved linear lower and upper bounds. Weiming Kong states and proves the asymptotic with an explicit error term in the cited preprint, which discloses the use of AI research agents and has not been peer reviewed.",
+      "motivation": "Shuffle all elements of a finite abelian group and add them up one at a time. How many different running totals appear on average?",
+      "statement": "Let $G$ be a finite abelian group of order $n$, let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements and put $S_t=x_1+\\dots+x_t$. Let $N$ be the number of distinct elements among $S_1,\\dots,S_n$. Then for every $\\varepsilon>0$ there is a constant $C_\\varepsilon$, independent of the group, such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$. Moreover there are absolute constants $K$ and $n_0$ such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$ whenever $n\\ge n_0$.",
+      "title": "Expected number of distinct partial sums of a random ordering of a finite abelian group"
+    },
+    "zh": {
+      "contribution": "形式化证明将对所有有限阿贝尔群一并确立 Lev 渐近式，并核实误差小于阶的任意正幂。该论证目前尚未经过审稿。",
+      "credit": "这一渐近式由 Vsevolod F. Lev 在 2006 年发表的论文中依据占位问题的启发式提出。Berend、Mamana 与 Robinson 证明了线性的上下界。Weiming Kong 在所引预印本中给出带明确误差项的证明，预印本声明使用了 AI 研究代理，尚未经同行评议。",
+      "motivation": "把有限阿贝尔群的全部元素随机排成一列并逐个累加，平均会出现多少个不同的部分和？",
+      "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列，记 $S_t=x_1+\\dots+x_t$。令 $N$ 为 $S_1,\\dots,S_n$ 中不同元素的个数。则对每个 $\\varepsilon>0$，存在与群无关的常数 $C_\\varepsilon$，使得 $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$。此外存在绝对常数 $K$ 与 $n_0$，使得当 $n\\ge n_0$ 时 $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$。",
+      "title": "有限阿贝尔群随机排列的不同部分和个数的期望"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B4D-ExpectedDistinctPartialSumsOfRandomAbelianGroupOrdering",
+  "review_scope": {
+    "boundary_cases": "The trivial group has one ordering and one partial sum. Both bounds then hold after enlarging the constants. In the sharper bound the threshold may be taken at least sixteen so that the iterated logarithm is positive. For each fixed epsilon the finitely many small orders are absorbed into the constant.",
+    "correspondence": {
+      "conclusion": "The mean of the number of distinct partial sums differs from one minus the reciprocal of e times the order by at most a constant times the order to the power epsilon, and for large orders by at most the exponential of a constant times the logarithm of the order divided by its iterated logarithm.",
+      "correspondence": "The expectation is the average of the count over all bijections from positions to group elements, divided by the factorial of the order. The partial sum at time t adds the entries at positions below t. The count is the size of the image of times one through the order. Uniform big O is rendered by a constant chosen before the group. The phrase for sufficiently large is rendered by a threshold chosen before the group.",
+      "definitions": "Positions are indexed from zero in the formal file, so the sum of the first t entries ranges over indices below t. The source indexes from one. Both give the same partial sums for times one through the order.",
+      "hypotheses": "The ordering is uniform over all bijections. The empty sum is not counted and the full sum is counted. Constants do not depend on the group. Logarithms are natural.",
+      "reviewer": "site-review-EKmWfwLjeY5-Kz6b35n6O8KIWTy4GeOkDa9tJr0a-O4",
+      "scope": "Only Theorem 1 with its two printed error forms. The lemmas used in its proof are separate points. No claim is made about the distribution beyond the mean.",
+      "source_statement": "Let $G$ be a finite abelian group of order $n$, let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements and put $S_t=x_1+\\dots+x_t$. Let $N$ be the number of distinct elements among $S_1,\\dots,S_n$. Then for every $\\varepsilon>0$ there is a constant $C_\\varepsilon$, independent of the group, such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$. Moreover there are absolute constants $K$ and $n_0$ such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$ whenever $n\\ge n_0$."
+    },
+    "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, the real exponential and natural logarithm, and real powers.",
+    "domains": "Finite additive commutative groups in the lowest universe, natural number times, real valued means and real constants.",
+    "nonvacuity": "Every finite cyclic group is an instance. A simulation for cyclic groups and elementary abelian two groups of orders 64, 256 and 1024 gave means within one of the main term.",
+    "preparer": "site-publication-1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+    "reviewer": "site-review-EKmWfwLjeY5-Kz6b35n6O8KIWTy4GeOkDa9tJr0a-O4",
+    "source_sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
+    "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 1 Introduction, page 1, Theorem 1 (Expectation)",
+    "path": "README.md",
+    "prior_credit": "Vsevolod F. Lev proposed this asymptotic in a paper published in 2006, on the basis of an occupancy heuristic. Berend, Mamana and Robinson proved linear lower and upper bounds. Weiming Kong states and proves the asymptotic with an explicit error term in the cited preprint, which discloses the use of AI research agents and has not been peer reviewed.",
+    "revision": "1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+    "sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989"
+  },
+  "source_digest": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
+  "sources": {
+    "README.md": {
+      "sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levPartial {G : Type} [AddCommGroup G] {n : ℕ} (x : Fin n → G) (t : ℕ) : G :=\n  ∑ i : Fin n, if i.val < t then x i else 0\n\ndef levCount {G : Type} [AddCommGroup G] [DecidableEq G] {n : ℕ} (x : Fin n → G) : ℕ :=\n  ((Finset.Icc 1 n).image (levPartial x)).card\n\nnoncomputable def levMean (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] : ℝ :=\n  (∑ σ : Fin (Fintype.card G) ≃ G, (levCount (fun i => σ i) : ℝ)) /\n    (Nat.factorial (Fintype.card G) : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  (∀ ε : ℝ, 0 < ε → ∃ C : ℝ,\n    ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G],\n      |levMean G - (1 - Real.exp (-1)) * (Fintype.card G : ℝ)| ≤\n        C * (Fintype.card G : ℝ) ^ ε) ∧\n  (∃ (K : ℝ) (n₀ : ℕ),\n    ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G],\n      n₀ ≤ Fintype.card G →\n      |levMean G - (1 - Real.exp (-1)) * (Fintype.card G : ℝ)| ≤\n        Real.exp (K * Real.log (Fintype.card G : ℝ) /\n          Real.log (Real.log (Fintype.card G : ℝ))))\n",
+    "state": "preparing",
+    "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc"
+  },
+  "target_id": "proposition"
+}
