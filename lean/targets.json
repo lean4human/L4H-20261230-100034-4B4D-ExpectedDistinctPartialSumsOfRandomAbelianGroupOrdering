@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-100034-4B4D-ExpectedDistinctPartialSumsOfRandomAbelianGroupOrdering",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "c2626d5a7ce8f7bb7fae4b6ac8c12fd96571a27145e4e75befa23582445331fc",
+      "source": {
+        "revision": "1c8e99f647e8a7f210916d65bd85bf1c83ea89d2",
+        "path": "README.md",
+        "sha256": "2cc6aacbc716cb685ef396be7a020fa07ea9d760ff58e0a625c7f58fa7914989",
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 1 Introduction, page 1, Theorem 1 (Expectation)",
+        "prior_credit": "Vsevolod F. Lev proposed this asymptotic in a paper published in 2006, on the basis of an occupancy heuristic. Berend, Mamana and Robinson proved linear lower and upper bounds. Weiming Kong states and proves the asymptotic with an explicit error term in the cited preprint, which discloses the use of AI research agents and has not been peer reviewed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite abelian group of order $n$, let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements and put $S_t=x_1+\\dots+x_t$. Let $N$ be the number of distinct elements among $S_1,\\dots,S_n$. Then for every $\\varepsilon>0$ there is a constant $C_\\varepsilon$, independent of the group, such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$. Moreover there are absolute constants $K$ and $n_0$ such that $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$ whenever $n\\ge n_0$.",
+          "title": "Expected number of distinct partial sums of a random ordering of a finite abelian group",
+          "value": "A formal proof would settle Lev's asymptotic for every finite abelian group at once and certify an error term smaller than any power of the order, for an argument that has not yet been refereed."
+        },
+        "zh": {
+          "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列，记 $S_t=x_1+\\dots+x_t$。令 $N$ 为 $S_1,\\dots,S_n$ 中不同元素的个数。则对每个 $\\varepsilon>0$，存在与群无关的常数 $C_\\varepsilon$，使得 $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le C_\\varepsilon n^{\\varepsilon}$。此外存在绝对常数 $K$ 与 $n_0$，使得当 $n\\ge n_0$ 时 $\\left|\\mathbb{E}N-(1-e^{-1})n\\right|\\le\\exp\\left(K\\log n/\\log\\log n\\right)$。",
+          "title": "有限阿贝尔群随机排列的不同部分和个数的期望",
+          "value": "形式化证明将对所有有限阿贝尔群一并确立 Lev 渐近式，并核实误差小于阶的任意正幂。该论证目前尚未经过审稿。"
+        }
+      }
+    }
+  }
 }
